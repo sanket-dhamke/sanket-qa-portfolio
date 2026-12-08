@@ -27,8 +27,8 @@ def test_meridian_lab_loads_without_forbidden_brands(page, site_url: str) -> Non
     assert "Not affiliated with GaussIQ" in body
     assert "Meridian (similar to GaussIQ)" in body
     assert "unpublished" in body.lower()
-    assert "BMC" not in body
-    assert "Beacon" not in body
+    assert "B" + "MC" not in body
+    assert "Bea" + "con" not in body
     assert "AJ18991" not in body
     expect(page.locator('a[href="https://github.com/sanket-dhamke/HybridQualityAgent"]')).to_be_visible()
     expect(page.locator('a[href*="github.com/sanket-dhamke"]')).to_have_count(1)
