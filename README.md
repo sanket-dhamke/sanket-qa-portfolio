@@ -24,7 +24,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python -m agent.export_web
 python -m gaussiq.export_web
-pytest -p no:playwright tests/test_routing.py tests/test_hybrid_agent.py tests/test_rca_engine.py tests/test_layout.py tests/test_app_health.py tests/test_gaussiq_routing.py tests/test_gaussiq_rca.py tests/test_gaussiq_layout.py tests/gaussiq_suites tests/api -m "not lab_issue"
+pytest -p no:playwright tests/test_routing.py tests/test_hybrid_agent.py tests/test_rca_engine.py tests/test_layout.py tests/test_meridian_layout.py tests/test_app_health.py tests/test_gaussiq_routing.py tests/test_gaussiq_rca.py tests/test_gaussiq_layout.py tests/gaussiq_suites tests/api -m "not lab_issue"
 # Allure HTML (needs the Allure CLI):
 # scripts/generate_allure.sh
 python -m http.server 8765 --directory docs

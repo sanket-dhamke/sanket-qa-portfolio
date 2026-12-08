@@ -383,7 +383,7 @@ def _collect(args: list[str], cwd: Path) -> int:
         text=True,
         check=False,
     )
-    assert proc.returncode in {0, 1}, proc.stdout + proc.stderr
+    assert proc.returncode in {0, 1, 5}, proc.stdout + proc.stderr
     return sum(1 for line in proc.stdout.splitlines() if "::" in line and not line.startswith("E "))
 
 

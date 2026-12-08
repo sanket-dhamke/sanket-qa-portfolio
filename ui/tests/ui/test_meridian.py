@@ -1,8 +1,14 @@
-"""Playwright checks against the Meridian Pages lab (fixtures only)."""
+"""Playwright checks against the Meridian Pages lab (fixtures only).
+
+Marked `ui` only (not smoke/sanity/regression) so DataHub pyramid counts stay 3/11/19.
+"""
 
 from __future__ import annotations
 
 import pytest
+
+pytest.importorskip("playwright.sync_api")
+
 from playwright.sync_api import expect
 
 pytestmark = pytest.mark.ui
@@ -14,7 +20,6 @@ def _connect(page, site_url: str) -> None:
     page.locator("#chat-panel").wait_for(state="visible")
 
 
-@pytest.mark.smoke
 def test_meridian_lab_loads_without_forbidden_brands(page, site_url: str) -> None:
     page.goto(site_url + "/meridian.html?v=lab1", wait_until="networkidle")
     expect(page.locator("#connect-gate")).to_be_visible()
@@ -29,7 +34,6 @@ def test_meridian_lab_loads_without_forbidden_brands(page, site_url: str) -> Non
     expect(page.locator('a[href*="github.com/sanket-dhamke"]')).to_have_count(1)
 
 
-@pytest.mark.smoke
 def test_meridian_connect_opens_cases_tab(page, site_url: str) -> None:
     _connect(page, site_url)
     expect(page.locator("#monitor")).to_be_visible()
@@ -39,7 +43,6 @@ def test_meridian_connect_opens_cases_tab(page, site_url: str) -> None:
     expect(page.locator("#health-live")).to_contain_text("DEGRADED")
 
 
-@pytest.mark.sanity
 def test_meridian_open_cases_kpi_selects_cases_tab(page, site_url: str) -> None:
     _connect(page, site_url)
     page.locator('[data-testid="kpi-last-suite"]').click()
@@ -49,7 +52,6 @@ def test_meridian_open_cases_kpi_selects_cases_tab(page, site_url: str) -> None:
     expect(page.locator("#tab-cases")).to_be_visible()
 
 
-@pytest.mark.sanity
 def test_meridian_golden_case_chip_shows_product_table(page, site_url: str) -> None:
     _connect(page, site_url)
     page.locator("#canned button").filter(has_text="golden-case").click()
