@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quality monitoring — Meridian (similar to GaussIQ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/meridian.css?v=lab1">
+</head>
+<body class="mdn">
+  <header class="mdn-header">
+    <div class="title">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M12 3.5v17M3.5 12h17M12 12l5.2-3.4M12 12l-3.8 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Quality monitoring · Meridian (similar to GaussIQ)
+      <span>personal lab · hybrid QA agent · fixtures only</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="console.html">DataHub lab</a>
+      <a href="gaussiq.html?v=chat11">GaussIQ lab</a>
+      <a href="architecture.html?v=arch1">Architecture</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+  <div class="banner">
+    Personal quality-monitoring lab for Meridian (similar to GaussIQ) — execution-path health, ticket ingest, skills coverage, suite runs.
+    Keyword/rule router. No hosted model call from this page. Numbers are fixtures, not live production.
+    Not affiliated with GaussIQ. Not their product. Not employment. The Next.js desk is unpublished; this page is not a hosted app URL.
+  </div>
+
+  <section class="page-hero" data-testid="mdn-hero">
+    <p class="kicker">Personal QA lab · not affiliated with GaussIQ</p>
+    <h1>Quality monitoring for Meridian (similar to GaussIQ)</h1>
+    <p>Performance, security, case-plan health, product functionality, and suite runs — Sanket’s hybrid agent configured for this Helios Cloud support desk so a CTO can see QA on <em>this</em> problem. Dummy tenant. Fixtures, not live production. The live desk is unpublished.</p>
+    <p class="try-this-wrap">
+      <a class="try-this" href="#connect-gate" data-testid="try-this">Try this out — click here to see how it works.</a>
+    </p>
+  </section>
+
+  <section id="connect-gate" class="connect-gate" data-testid="connect-gate">
+    <div class="panel connect-card">
+      <h2>Connect / Apply</h2>
+      <p class="hint">Dummy Meridian lab only. Fields are pre-filled fake values you can edit. Credentials stay in this page’s memory — a hard refresh returns here. Nothing is sent to Jira, a cluster, or an SMTP host.</p>
+      <div class="connect-grid">
+        <label>Demo tenant
+          <input id="c-tenant" type="text" value="helios-desk-lab" autocomplete="off">
+        </label>
+        <label>Support queue
+          <input id="c-queue" type="text" value="platform-support" autocomplete="off">
+        </label>
+        <label>Region
+          <input id="c-region" type="text" value="eu-west-1" autocomplete="off">
+        </label>
+        <label>Signal pack
+          <input id="c-pack" type="text" value="mock-jira" autocomplete="off">
+        </label>
+        <label>Lab token
+          <input id="c-token" type="password" value="mer_lab_demo_not_a_secret" autocomplete="off">
+        </label>
+        <label>Lab user
+          <input id="c-user" type="text" value="meruser" autocomplete="off">
+        </label>
+      </div>
+      <div class="connect-actions">
+        <button type="button" id="btn-connect">Connect</button>
+        <span class="connect-help">Click Connect to open the quality-monitoring dashboard for this Meridian demo tenant (fixtures only — no live desk call).</span>
+      </div>
+      <ol id="connect-log" class="connect-log" hidden></ol>
+    </div>
+  </section>
+
+  <div id="monitor" class="hidden" data-testid="monitor">
+    <div class="layout">
+    <section class="panel chat" id="chat-panel">
+      <div class="chat-head">
+        <h2>Ask the quality agent <span class="chat-sub">Meridian quality lab (similar to GaussIQ)</span></h2>
+        <button type="button" id="btn-qbank" class="qbank-link" data-testid="qbank-toggle" aria-expanded="false">Questions you can ask</button>
+      </div>
+      <div class="canned" id="canned"></div>
+      <div id="qbank" class="qbank hidden" data-testid="qbank" hidden></div>
+      <div class="composer" data-testid="composer">
+        <label class="composer-label" for="q">Type a question</label>
+        <textarea id="q" rows="3" placeholder="Type a question…" aria-label="Question"></textarea>
+        <button type="button" id="ask">Ask</button>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+
+    <div class="dash-stack">
+    <div class="kpis" id="kpis">
+      <div class="kpi"><span>Desk quality</span><strong id="health-live">—</strong></div>
+      <div class="kpi"><span>Hottest mem</span><strong id="mem-live">—</strong></div>
+      <div class="kpi"><span>Gross MTTR</span><strong id="mttr-live">—</strong></div>
+      <div class="kpi kpi-jump" data-jump="cases" data-testid="kpi-open-cases" role="button" tabindex="0" title="Open the Cases tab">
+        <span>Open cases</span><strong id="cases-live">—</strong>
+      </div>
+      <div class="kpi kpi-jump" data-jump="suites" data-testid="kpi-last-suite" role="button" tabindex="0" title="Open the Suites tab">
+        <span>Last suite</span><strong id="suite-live">idle</strong>
+      </div>
+    </div>
+    <div class="kpis kpi-nav" id="tab-jumps" data-testid="tab-jumps" role="navigation" aria-label="Open lab sections">
+      <div class="kpi kpi-jump" data-jump="cases" role="button" tabindex="0" title="Open the Cases tab">
+        <span>Cases</span><strong>open</strong>
+      </div>
+      <div class="kpi kpi-jump" data-jump="skills" role="button" tabindex="0" title="Open the Skills tab">
+        <span>Skills</span><strong>gaps</strong>
+      </div>
+      <div class="kpi kpi-jump" data-jump="suites" role="button" tabindex="0" title="Open the Suites tab">
+        <span>Suites</span><strong>runs</strong>
+      </div>
+      <div class="kpi kpi-jump" data-jump="rca" role="button" tabindex="0" title="Open the RCA tab">
+        <span>RCA</span><strong>fire/skip</strong>
+      </div>
+      <div class="kpi kpi-jump kpi-email" data-jump="email" data-testid="kpi-email" role="button" tabindex="0" title="Open the Email report tab">
+        <span>Email report</span><strong>preview</strong>
+      </div>
+    </div>
+    <section id="quality-dash" class="quality-dash" data-testid="quality-dash">
+      <h2 class="dash-title">Quality dashboard <span>chat on the left · desk pods · ops KPIs · security · RCA fire / skip</span></h2>
+      <div class="dashboard-grid">
+        <article class="panel">
+          <h2>Platform performance</h2>
+          <p class="hint">CPU % of each service limit, memory vs limit, restarts. Not a live cluster. Not GaussIQ published ranges.</p>
+          <div class="charts-grid">
+            <div class="chart-box">
+              <p>CPU % of service limit</p>
+              <canvas id="cpu-chart"></canvas>
+            </div>
+            <div class="chart-box">
+              <p>Memory % of service limit</p>
+              <canvas id="mem-chart"></canvas>
+            </div>
+          </div>
+          <div class="legend" id="svc-legend" data-testid="svc-legend"></div>
+          <div class="ops-kpis" data-testid="ops-kpis">
+            <h3>Ops KPIs <span>MTTR / eng assist — support metrics, not pod performance</span></h3>
+            <div class="charts-grid">
+              <div class="chart-box">
+                <p>Hours (now vs baseline) — labels fully visible</p>
+                <canvas id="mttr-chart"></canvas>
+              </div>
+              <div class="chart-box">
+                <p>Open vs resolved (7d)</p>
+                <canvas id="vol-chart"></canvas>
+              </div>
+            </div>
+            <table>
+              <thead><tr><th>Ops KPI</th><th>Now</th><th>Baseline</th></tr></thead>
+              <tbody id="perf-body"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>Service health</h2>
+          <p class="hint">24x7 health of Meridian demo services. CPU is % of each service limit. Not a live cluster.</p>
+          <div class="table-scroll" data-testid="svc-scroll">
+          <table id="svc-table" data-testid="svc-table">
+            <thead>
+              <tr>
+                <th>Service</th><th>Status</th><th>Rst</th><th>CPU %</th><th>Memory MiB</th>
+              </tr>
+            </thead>
+            <tbody id="svc-body"></tbody>
+          </table>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>Security findings</h2>
+          <p class="hint">Mocked fixture — not a live scan, no exploits. Secrets are redacted.</p>
+          <div id="sec-findings" data-testid="sec-findings"></div>
+          <div class="perf-rca" id="sec-rca" data-testid="sec-rca">
+            <h2>Root cause</h2>
+            <p class="hint">Fired rules vs Checked — not the cause. TLS on the desk itself is not why path-api is open.</p>
+            <div class="rca-list" id="sec-rca-list"></div>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>RCA · fire / skip</h2>
+          <p class="hint">PATH-MEM vs CPU-HOT vs INGEST-LAG are different problems. HTTP 502 is a symptom. Skipped rules are part of the diagnosis.</p>
+          <div class="rca-list" id="health-rca-list" data-testid="health-rca"></div>
+        </article>
+      </div>
+    </section>
+    </div>
+    </div>
+
+    <section class="panel extra">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-tab="cases" aria-selected="true">Cases</button>
+        <button type="button" class="tab" data-tab="skills" aria-selected="false">Skills</button>
+        <button type="button" class="tab" data-tab="suites" aria-selected="false">Suites</button>
+        <button type="button" class="tab" data-tab="rca" aria-selected="false">RCA detail</button>
+        <button type="button" class="tab" data-tab="email" aria-selected="false">Email report</button>
+      </div>
+      <div class="tab-panel on" id="tab-cases">
+        <p class="hint">Invented Helios Cloud support cases for 22 November 2026. Northstar / Brightline / Harbor are dummy customers — not live accounts.</p>
+        <div id="case-table"></div>
+      </div>
+      <div class="tab-panel" id="tab-skills">
+        <p class="hint">Coverage gaps for this shift. This lab does not infer skills from a model.</p>
+        <div id="skill-table"></div>
+      </div>
+      <div class="tab-panel" id="tab-suites">
+        <p class="hint" id="suite-hint">Ask the agent to run smoke, sanity, regression, or the golden-case product suite. Catalog replay — not a live pytest run.</p>
+        <div class="charts-grid">
+          <div class="chart-box">
+            <p>Last suite pass / fail</p>
+            <canvas id="suite-chart"></canvas>
+          </div>
+          <div class="chart-box">
+            <p>Layer mix</p>
+            <canvas id="layer-chart"></canvas>
+          </div>
+        </div>
+        <div id="suite-table"></div>
+      </div>
+      <div class="tab-panel" id="tab-rca">
+        <div class="rca-list" id="rca-list"></div>
+      </div>
+      <div class="tab-panel" id="tab-email">
+        <p class="hint">How the email looks. Simulated only — no SMTP host is contacted. Smoke is always attached. Check sanity or regression to replay those suites first and add their blocks. Not affiliated with GaussIQ. Fixtures, not live production.</p>
+        <div class="email-controls">
+          <label>To
+            <input id="email-to" type="email" value="sanket.dhamke@gmail.com" autocomplete="off">
+          </label>
+          <div class="email-suites">
+            <label class="check"><input id="email-smoke" type="checkbox" checked disabled> smoke (always)</label>
+            <label class="check"><input id="email-sanity" type="checkbox"> sanity</label>
+            <label class="check"><input id="email-regression" type="checkbox"> regression</label>
+          </div>
+          <fieldset class="email-schedule">
+            <legend>Schedule</legend>
+            <label><input type="radio" name="email-every" value="1" checked> every 1h</label>
+            <label><input type="radio" name="email-every" value="3"> 3h</label>
+            <label><input type="radio" name="email-every" value="6"> 6h</label>
+            <label><input type="radio" name="email-every" value="12"> 12h</label>
+            <label><input type="radio" name="email-every" value="24"> 24h</label>
+            <label class="check"><input id="email-on-issue" type="checkbox" checked> On new issue</label>
+          </fieldset>
+          <button type="button" id="btn-email-preview">Send preview now</button>
+        </div>
+        <div class="email-chrome" id="email-chrome">
+          <div class="email-headers">
+            <div><span>From</span><strong id="email-from">Meridian lab reports &lt;noreply@meridian-lab.example&gt;</strong></div>
+            <div><span>To</span><strong id="email-to-view">sanket.dhamke@gmail.com</strong></div>
+            <div><span>Subject</span><strong id="email-subject">— click Send preview now —</strong></div>
+          </div>
+          <div class="email-body" id="email-body">
+            <p class="hint">Click Send preview now to render the HTML body (service health, performance, security, RCA with Ruled out / not the cause, smoke).</p>
+          </div>
+        </div>
+        <h2 class="email-log-h">Last sent / next scheduled</h2>
+        <pre class="gql" id="email-log">No preview sent yet. On new issue is on; duplicate signatures are skipped until the time schedule.</pre>
+      </div>
+    </section>
+  </div>
+  <footer class="site-footer">
+    <p class="note">This is not GaussIQ’s product. It is Sanket Dhamke’s personal Meridian lab (similar to GaussIQ) — a hybrid QA agent pointed at an execution-intelligence desk for Helios Cloud support. Not affiliated with GaussIQ. Not employment. Metrics, cases, and suite runs are simulated fixtures, not live production. The Next.js desk is unpublished; this Pages URL is the public lab, not a hosted app. Hybrid agent reference: <a href="https://github.com/sanket-dhamke/HybridQualityAgent">HybridQualityAgent</a>. Origin desk source: tmp-05145807b8ef7c4c. This page does not copy GaussIQ’s UI.</p>
+  </footer>
+  <script src="js/meridian-router.js?v=lab1"></script>
+  <script src="js/meridian-lab.js?v=lab1"></script>
+</body>
+</html>

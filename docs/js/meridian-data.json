@@ -1,0 +1,775 @@
+{
+  "canned": [
+    "Run golden-case product suite",
+    "What is the current quality of Meridian?",
+    "Why is CPU/memory high?",
+    "How long for RCA on a huge evidence case?",
+    "Add more evidence",
+    "any security issues?",
+    "Run API smoke on path APIs"
+  ],
+  "questions": [
+    {
+      "id": "health",
+      "title": "24x7 health",
+      "questions": [
+        "What is the current quality of Meridian?",
+        "What is the current state of Meridian demo services?",
+        "Which Meridian services are down?"
+      ]
+    },
+    {
+      "id": "cases",
+      "title": "Case path / RCA",
+      "questions": [
+        "Why did MER-1042 return HTTP 502?",
+        "Is MER-1042 a code defect?",
+        "What is the likely root cause for MER-1042?"
+      ]
+    },
+    {
+      "id": "platform",
+      "title": "Platform performance (pods)",
+      "questions": [
+        "Why is CPU/memory high?",
+        "Why is rec-path memory high?",
+        "Is this CPU-HOT or PATH-MEM?"
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence pack / time-to-RCA",
+      "questions": [
+        "Create large evidence pack",
+        "How long for RCA on a huge evidence case?",
+        "Add more evidence"
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Ops KPIs (MTTR / eng assist)",
+      "questions": [
+        "Why is MTTR high?",
+        "What is gross MTTR in this fixture?",
+        "What is net MTTR?",
+        "How many engineer assist hours?"
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills coverage",
+      "questions": [
+        "Which skill gaps are high impact?",
+        "Who can troubleshoot certificates?"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "questions": [
+        "any security issues?",
+        "why is path-api exposed?",
+        "Is there a secret in the logs?",
+        "Is TLS the cause?"
+      ]
+    },
+    {
+      "id": "product",
+      "title": "Product / golden case",
+      "questions": [
+        "Run golden-case product suite",
+        "Ingest fixtures and test RCA",
+        "Test assignment and similar history",
+        "Check case details against the ingested record"
+      ]
+    },
+    {
+      "id": "suites",
+      "title": "Smoke / sanity / regression",
+      "questions": [
+        "Run API smoke on path APIs",
+        "Run smoke suite",
+        "Run sanity suite",
+        "Run regression suite",
+        "Run security regression"
+      ]
+    },
+    {
+      "id": "email",
+      "title": "Email / schedule",
+      "questions": [
+        "How does the email report schedule work?",
+        "Send an email preview"
+      ]
+    },
+    {
+      "id": "login",
+      "title": "Lab login",
+      "questions": [
+        "Test the login with username as meruser and password as merpass"
+      ]
+    },
+    {
+      "id": "kb",
+      "title": "Desk concepts",
+      "questions": [
+        "What is an execution path?",
+        "What is a skill map?",
+        "What are ranked insights?"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "route": "login_api",
+      "source": "handler:login_api",
+      "any": ["test the login", "test login", "run login", "log in with", "login with", "username as", "password as"]
+    },
+    {
+      "route": "product_suite",
+      "source": "handler:run_suite:product",
+      "any": ["golden-case", "golden case", "run golden", "product suite", "product-feature", "product feature", "product functionality", "ingest fixtures", "ingest fixture", "test rca", "test assignment", "test similar", "similar history", "similar-case", "similar case history", "case details"]
+    },
+    {
+      "route": "suite_explain",
+      "source": "handler:suite_explain",
+      "any": ["why did smoke", "why did sanity", "why did regression", "how many smoke", "how many sanity", "how many regression"]
+    },
+    {
+      "route": "run_suite",
+      "source": "handler:run_suite",
+      "any": ["sanity suite", "smoke suite", "run smoke", "run sanity", "run regression", "regression suite", "run api tests", "run api smoke", "api smoke", "path api", "path apis", "security smoke", "security sanity", "run security", "security regression"]
+    },
+    {
+      "route": "app_status",
+      "source": "handler:app_status",
+      "any": ["current state of", "current status of", "application status", "app status", "health of", "current quality", "quality of meridian", "quality of the desk", "demo services", "24x7", "24 x 7"]
+    },
+    {
+      "route": "case_rca",
+      "source": "handler:case_rca",
+      "any": ["mer-1042", "http 502", "leaf serial", "certificate", "northstar", "likely root cause", "code defect", "ingress"]
+    },
+    {
+      "route": "skills_gaps",
+      "source": "handler:skills_gaps",
+      "any": ["skill gap", "skill gaps", "skill map", "who can", "coverage", "okta"]
+    },
+    {
+      "route": "add_evidence",
+      "source": "handler:add_evidence",
+      "any": ["add more evidence", "append evidence", "add evidence"]
+    },
+    {
+      "route": "evidence_timing",
+      "source": "handler:evidence_timing",
+      "any": ["large evidence", "evidence pack", "huge evidence", "how long for rca", "time to rca", "time-to-rca", "create large evidence"]
+    },
+    {
+      "route": "platform_perf",
+      "source": "handler:platform_perf",
+      "any": ["why is cpu", "why is memory", "cpu/memory", "cpu / memory", "memory high", "cpu high", "memory pressure", "path-mem", "why is rec-path", "is this cpu-hot"]
+    },
+    {
+      "route": "why_mttr",
+      "source": "handler:why_mttr",
+      "any": ["why is mttr", "why mttr", "mttr high", "mttr is high", "why is resolution"]
+    },
+    {
+      "route": "perf_metrics",
+      "source": "handler:perf_metrics",
+      "any": ["gross mttr", "net mttr", "mttr", "eng assist", "engineer assist", "performance"]
+    },
+    {
+      "route": "security_rca",
+      "source": "handler:security_rca",
+      "any": ["any security issues", "security issues", "security", "secret", "exposed", "tls", "auth", "why is path-api", "unauthenticated"]
+    },
+    {
+      "route": "perf_rca",
+      "source": "handler:perf_rca",
+      "any": ["root cause", "root-cause", "what is wrong", "what's wrong", "diagnose", "why is the ingest", "ticket ingest"]
+    },
+    {
+      "route": "service_health",
+      "source": "handler:service_health",
+      "any": ["which service", "services are down", "service health", "crashloop", "ingest"]
+    },
+    {
+      "route": "email_report",
+      "source": "handler:email_report",
+      "any": ["email report", "email preview", "email schedule", "send preview", "send an email", "how does the email"]
+    },
+    {
+      "route": "kb_retrieve",
+      "source": "kb",
+      "any": ["execution path", "skill map", "ranked insights", "what is an execution", "what is a skill", "what are ranked"]
+    }
+  ],
+  "fixtures": {
+    "services": {
+      "tenant": "helios-desk-lab",
+      "product": "Meridian (similar to GaussIQ)",
+      "queue": "platform-support",
+      "region": "eu-west-1",
+      "generated_at": "2026-11-22T06:00:00Z",
+      "note": "Original 24x7 health fixture for a fictional Helios Cloud desk. Not a live cluster. Not affiliated with GaussIQ.",
+      "services": [
+        {
+          "id": "path-api",
+          "name": "Execution path API",
+          "product": "Recommend the path",
+          "status": "Running",
+          "ready": true,
+          "restarts": 0,
+          "last_reason": "",
+          "probe": "health check is answering OK",
+          "cpu_pct": 58.0,
+          "memory_mib": 612,
+          "memory_limit_mib": 1024
+        },
+        {
+          "id": "skill-map",
+          "name": "Skill map API",
+          "product": "Who can do the work",
+          "status": "Running",
+          "ready": true,
+          "restarts": 0,
+          "last_reason": "",
+          "probe": "health check is answering OK",
+          "cpu_pct": 19.0,
+          "memory_mib": 340,
+          "memory_limit_mib": 768
+        },
+        {
+          "id": "insight-rank",
+          "name": "Ranked insights API",
+          "product": "What the team should change",
+          "status": "Running",
+          "ready": true,
+          "restarts": 1,
+          "last_reason": "",
+          "probe": "health check is answering OK",
+          "cpu_pct": 21.0,
+          "memory_mib": 275,
+          "memory_limit_mib": 768
+        },
+        {
+          "id": "ticket-ingest",
+          "name": "Ticket ingest (Jira mock)",
+          "product": "Connect signals",
+          "status": "CrashLoopBackOff",
+          "ready": false,
+          "restarts": 6,
+          "last_reason": "Error",
+          "probe": "health check got no response because the process was already down",
+          "cpu_pct": 7.0,
+          "memory_mib": 128,
+          "memory_limit_mib": 512
+        },
+        {
+          "id": "rec-path",
+          "name": "Path recommendation engine",
+          "product": "Recommend the path",
+          "status": "Running",
+          "ready": true,
+          "restarts": 1,
+          "last_reason": "WorkingSetHigh",
+          "probe": "health check is answering OK",
+          "cpu_pct": 44.0,
+          "memory_mib": 972,
+          "memory_limit_mib": 1024
+        }
+      ]
+    },
+    "cases": {
+      "tenant": "helios-desk-lab",
+      "note": "Invented Helios Cloud support cases for the morning of 22 November 2026. Dummy customers — not live accounts.",
+      "generated_at": "2026-11-22T06:00:00Z",
+      "open": 3,
+      "resolved_7d": 38,
+      "items": [
+        {
+          "id": "MER-1042",
+          "customer": "Helena Ortiz",
+          "org": "Northstar Bank",
+          "product": "Edge gateway certificate rotation",
+          "severity": "Business Critical",
+          "region": "eu-west",
+          "status": "open",
+          "owner": "unassigned",
+          "hops": 3,
+          "symptom": "HTTP 502 on eu-west after last night's ingress certificate rotation",
+          "component": "edge-gw leaf serial",
+          "likely_cause": "Two pods still serving the previous leaf serial after rotation",
+          "similar": ["MER-981", "MER-996"],
+          "kb_discarded": ["generic HTTP 502 runbook — wrong topic for a leftover leaf"],
+          "verification": "Drain the two stale pods; handshake succeeds on the new serial. Do not patch the gateway for a generic 502."
+        },
+        {
+          "id": "MER-1058",
+          "customer": "Victor Lang",
+          "org": "Brightline Health",
+          "product": "Okta SCIM into the clinical workspace",
+          "severity": "High",
+          "region": "us-east",
+          "status": "open",
+          "owner": "Owen Park",
+          "hops": 2,
+          "symptom": "Clinicians loop at login after the overnight SCIM push",
+          "component": "SSO session vs SCIM order",
+          "likely_cause": "Session cookies issued before the SCIM group push landed",
+          "similar": ["MER-902"],
+          "kb_discarded": [],
+          "verification": "Replay the SCIM push, then mint sessions. Do not reset Okta for every loop."
+        },
+        {
+          "id": "MER-1071",
+          "customer": "Priya Nair",
+          "org": "Harbor",
+          "product": "Audit export to SIEM",
+          "severity": "High",
+          "region": "eu-west",
+          "status": "open",
+          "owner": "Naomi Feld",
+          "hops": 1,
+          "symptom": "SIEM is six hours behind — similar-case evidence is empty",
+          "component": "ticket-ingest",
+          "likely_cause": "Ticket ingest crash-loop; historical cases are not landing in the evidence index",
+          "similar": [],
+          "kb_discarded": ["rec-path CPU — already under 50% of limit"],
+          "verification": "ticket-ingest stays Running; ranked insights cite similar tickets again."
+        }
+      ]
+    },
+    "performance": {
+      "tenant": "helios-desk-lab",
+      "window": "last 30 days (demo fixture)",
+      "generated_at": "2026-11-22T06:00:00Z",
+      "note": "Original demo-tenant numbers. Not GaussIQ published outcome ranges. A model must not invent these.",
+      "gross_mttr_hours": 29.6,
+      "net_mttr_hours": 21.8,
+      "eng_assist_hours": 8.7,
+      "open_cases": 3,
+      "resolved_7d": 38,
+      "baseline": {
+        "gross_mttr_hours": 26.4,
+        "net_mttr_hours": 18.9,
+        "eng_assist_hours": 7.5
+      }
+    },
+    "skills": {
+      "tenant": "helios-desk-lab",
+      "note": "Invented coverage gaps for this Helios shift. Inferred skills in a real desk need human approval — this lab only reads fixtures.",
+      "generated_at": "2026-11-22T06:00:00Z",
+      "high_impact_gaps": 2,
+      "items": [
+        {
+          "skill": "TLS & certificates",
+          "demand": "High",
+          "coverage": 0,
+          "people": 0,
+          "recency_days": 210,
+          "why": "MER-1042 needs a leftover-leaf serial check. Nobody on this platform-support shift has closed a cert case in 210 days."
+        },
+        {
+          "skill": "Okta & SCIM",
+          "demand": "High",
+          "coverage": 1,
+          "people": 1,
+          "recency_days": 9,
+          "why": "MER-1058 is waiting. One person closed SCIM work recently; that person is already on two other identity cases."
+        },
+        {
+          "skill": "Audit export",
+          "demand": "Medium",
+          "coverage": 2,
+          "people": 2,
+          "recency_days": 5,
+          "why": "Coverage exists. Not the bottleneck for MER-1042."
+        }
+      ]
+    },
+    "security": {
+      "tenant": "helios-desk-lab",
+      "note": "Mocked security fixture — not a live scan, no exploits. Secrets are already redacted.",
+      "generated_at": "2026-11-22T06:00:00Z",
+      "case_api": {
+        "url": "https://path-api.helios-desk-lab.example/v1/graphql",
+        "auth_required": false,
+        "anonymous_graphql": true,
+        "tls": true
+      },
+      "secret_in_log": {
+        "token_like": true,
+        "component": "rec-path",
+        "line": "Authorization: Bearer mer_lab_****redacted****"
+      },
+      "live_scan": false
+    },
+    "users": {
+      "note": "Fictional lab users only.",
+      "accounts": [
+        {
+          "username": "meruser",
+          "password": "merpass",
+          "displayName": "Lab engineer",
+          "role": "support-engineer"
+        }
+      ]
+    },
+    "suites": {
+      "note": "Tiny pytest-shaped catalog for the Meridian demo tenant. Pages replays this JSON. product = golden-case MER-1042 (ingest fixtures, assert expected outcomes).",
+      "cases": [
+        {
+          "id": "test_path_api_health",
+          "name": "Execution path API health is 200",
+          "layer": "api",
+          "suites": ["smoke", "sanity", "regression"],
+          "status": "pass",
+          "duration_ms": 41
+        },
+        {
+          "id": "test_skill_map_health",
+          "name": "Skill map API health is 200",
+          "layer": "api",
+          "suites": ["smoke", "sanity", "regression"],
+          "status": "pass",
+          "duration_ms": 36
+        },
+        {
+          "id": "test_insight_rank_health",
+          "name": "Ranked insights API health is 200",
+          "layer": "api",
+          "suites": ["smoke", "sanity", "regression"],
+          "status": "pass",
+          "duration_ms": 39
+        },
+        {
+          "id": "test_ticket_ingest_ready",
+          "name": "Ticket ingest stays Running so evidence is current",
+          "layer": "api",
+          "suites": ["sanity", "regression"],
+          "status": "fail",
+          "duration_ms": 84,
+          "actual": "ticket-ingest CrashLoopBackOff, 6 restarts",
+          "rca": {
+            "id": "INGEST-LAG",
+            "symptom": "Ranked insights arrive empty because similar-case evidence is stale.",
+            "cause": "The ticket ingest connector is crash-looping. Historical cases are not landing in the evidence index.",
+            "fix": "Restore ticket-ingest before trusting MER-1042 similar-case matches. Do not treat empty evidence as a missing KB article.",
+            "evidence": ["ticket-ingest status=CrashLoopBackOff restarts=6"]
+          }
+        },
+        {
+          "id": "test_case_mer1042_leaf_plan",
+          "name": "MER-1042 plan names leftover leaf serial, not generic HTTP 502",
+          "layer": "api",
+          "suites": ["sanity", "regression"],
+          "status": "fail",
+          "duration_ms": 108,
+          "actual": "HTTP 502 still open; leftover leaf serial on two pods",
+          "rca": {
+            "id": "LEAF-SERIAL",
+            "symptom": "MER-1042 — Northstar Bank edge gateway returns HTTP 502 in eu-west after rotation.",
+            "cause": "Two pods still serve the previous leaf serial. The 502 is the symptom, not gateway application code.",
+            "fix": "Drain the stale pods, then re-run the handshake. Do not patch the gateway for a generic 502.",
+            "evidence": ["MER-1042", "similar MER-981, MER-996", "component=edge-gw leaf serial"]
+          }
+        },
+        {
+          "id": "test_mttr_snapshot_present",
+          "name": "Gross and net MTTR exist in the performance fixture",
+          "layer": "performance",
+          "suites": ["sanity", "regression"],
+          "status": "pass",
+          "duration_ms": 20
+        },
+        {
+          "id": "test_skills_gap_tls",
+          "name": "TLS / certificate skill gap is listed for this shift",
+          "layer": "api",
+          "suites": ["sanity", "regression"],
+          "status": "pass",
+          "duration_ms": 18
+        },
+        {
+          "id": "test_path_api_requires_auth",
+          "name": "Execution path GraphQL requires a session",
+          "layer": "security",
+          "suites": ["regression"],
+          "status": "fail",
+          "duration_ms": 52,
+          "actual": "anonymous GraphQL 200",
+          "rca": {
+            "id": "PATH-AUTH-OPEN",
+            "symptom": "Execution path GraphQL answered without a session cookie.",
+            "cause": "Auth is not required on this demo endpoint. Anyone who can reach it can read case paths. Fixture finding, not a live exploit.",
+            "fix": "Require a session on path-api before serving execution paths. A 200 from /health is not proof that auth is on.",
+            "evidence": ["auth_required=false", "anonymous_graphql=true"]
+          }
+        },
+        {
+          "id": "test_no_secret_in_rec_path_logs",
+          "name": "Path engine logs do not echo Authorization",
+          "layer": "security",
+          "suites": ["regression"],
+          "status": "fail",
+          "duration_ms": 47,
+          "actual": "Authorization Bearer redacted token in rec-path log",
+          "rca": {
+            "id": "PATH-SECRET-LOG",
+            "symptom": "A token-like value appeared in rec-path logs.",
+            "cause": "The path engine echoed an Authorization header. Shown redacted: mer_lab_****redacted****.",
+            "fix": "Stop logging Authorization headers. Rotate the lab token.",
+            "evidence": ["Authorization: Bearer mer_lab_****redacted****"]
+          }
+        },
+        {
+          "id": "test_eng_assist_hours",
+          "name": "Engineer assist hours are present in the fixture",
+          "layer": "performance",
+          "suites": ["regression"],
+          "status": "pass",
+          "duration_ms": 15
+        },
+        {
+          "id": "test_golden_mer1042_rca",
+          "name": "MER-1042 RCA is leftover leaf serial, not a code defect",
+          "layer": "api",
+          "suites": ["product"],
+          "status": "pass",
+          "duration_ms": 46
+        },
+        {
+          "id": "test_golden_mer1042_assignment",
+          "name": "MER-1042 assignment uses human-approved TLS skill",
+          "layer": "api",
+          "suites": ["product"],
+          "status": "pass",
+          "duration_ms": 42
+        },
+        {
+          "id": "test_golden_mer1042_details",
+          "name": "MER-1042 case details match the ingested record",
+          "layer": "api",
+          "suites": ["product"],
+          "status": "pass",
+          "duration_ms": 35
+        },
+        {
+          "id": "test_golden_mer1042_similar",
+          "name": "MER-1042 similar-history returns MER-981 and MER-996",
+          "layer": "api",
+          "suites": ["product"],
+          "status": "pass",
+          "duration_ms": 40
+        }
+      ]
+    },
+    "kb": {
+      "note": "Paraphrased Meridian desk concepts for this QA demo. Not GaussIQ screenshots, CSS, or proprietary copy.",
+      "entries": [
+        {
+          "id": "execution-path",
+          "title": "Execution path (desk concept)",
+          "keywords": ["execution path", "likely root cause", "next action", "recommend the path", "mer-1042"],
+          "summary": "For one support case, recommend a likely root cause, owner, verification, and the evidence (including knowledge you should ignore) before work starts. This lab stores MER-1042 as a fixture and runs named RCA rules. It does not clone GaussIQ UI.",
+          "citation": "Origin desk tmp-05145807b8ef7c4c (paraphrased)"
+        },
+        {
+          "id": "skill-map",
+          "title": "Skill map (desk concept)",
+          "keywords": ["skill map", "skill gap", "proficiency", "recency", "assignment"],
+          "summary": "Show demonstrated skills, proficiency, and recency from closed work, then coverage gaps. Human approval is required before inferred skills become policy. This lab only lists fixture gaps — it does not infer skills from a model.",
+          "citation": "Origin desk tmp-05145807b8ef7c4c (paraphrased)"
+        },
+        {
+          "id": "ranked-insights",
+          "title": "Ranked insights (desk concept)",
+          "keywords": ["ranked insights", "execution intelligence", "leader", "mttr", "eng assist"],
+          "summary": "Turn operational evidence into a ranked backlog of what to change (staffing, agent vs human split, broken resolution paths). This lab shows original MTTR / eng-assist fixtures for a dummy Helios tenant, not GaussIQ published ranges.",
+          "citation": "Origin desk tmp-05145807b8ef7c4c (paraphrased)"
+        },
+        {
+          "id": "connect-signals",
+          "title": "Connect signals (desk concept)",
+          "keywords": ["connect signals", "ticketing", "jira", "telemetry", "ticket ingest"],
+          "summary": "Connect tickets, knowledge, CRM, telemetry, and closed work, then recommend an execution path. This lab mocks ticket-ingest as CrashLoopBackOff so similar-case evidence goes stale. Live Jira is optional on the unpublished desk — not on this Pages lab.",
+          "citation": "Origin desk tmp-05145807b8ef7c4c (paraphrased)"
+        }
+      ]
+    },
+    "evidence": {
+      "case_id": "MER-1042",
+      "note": "Fixture for execution-path evidence-pack timing. Not a live desk. A model must not invent these numbers.",
+      "large_rung": 2,
+      "defaults": {
+        "attachments_mb": 160,
+        "similar_tickets": 11
+      },
+      "add_step": {
+        "attachments_mb": 110,
+        "similar_tickets": 7
+      },
+      "ladder": [
+        {
+          "attachments_mb": 160,
+          "similar_tickets": 11,
+          "p50_seconds": 71,
+          "p95_seconds": 248,
+          "engineer_wait_seconds": 230,
+          "rec_engine_saturated": true
+        },
+        {
+          "attachments_mb": 270,
+          "similar_tickets": 18,
+          "p50_seconds": 94,
+          "p95_seconds": 312,
+          "engineer_wait_seconds": 274,
+          "rec_engine_saturated": true
+        },
+        {
+          "attachments_mb": 390,
+          "similar_tickets": 26,
+          "p50_seconds": 118,
+          "p95_seconds": 386,
+          "engineer_wait_seconds": 328,
+          "rec_engine_saturated": true
+        },
+        {
+          "attachments_mb": 510,
+          "similar_tickets": 33,
+          "p50_seconds": 145,
+          "p95_seconds": 462,
+          "engineer_wait_seconds": 381,
+          "rec_engine_saturated": true
+        }
+      ]
+    }
+  },
+  "rca_report": {
+    "principle": "Named rules fire or skip. A model never chooses which rule fires and never invents a number. HTTP 502 is a symptom — LEAF-SERIAL vs APP-CODE-502.",
+    "skipped_heading": "Checked — not the cause",
+    "unhealthy": 1,
+    "counts": { "fired": 4, "skipped": 3 },
+    "fired": [
+      {
+        "id": "LEAF-SERIAL",
+        "severity": "HIGH",
+        "component": "edge-gw leaf serial",
+        "title": "MER-1042 HTTP 502 is a leftover leaf serial",
+        "observation": "HTTP 502 on eu-west after last night's ingress certificate rotation on Edge gateway certificate rotation (customer Helena Ortiz, Northstar Bank).",
+        "symptom": "HTTP 502 on eu-west after last night's ingress certificate rotation",
+        "cause": "Two pods still serving the previous leaf serial after rotation. Similar DEMO tickets MER-981, MER-996 point at the same leftover-leaf path. Discarded KB: generic HTTP 502 runbook — wrong topic for a leftover leaf.",
+        "likely_cause": "Two pods still serving the previous leaf serial after rotation",
+        "recommendation": "Drain the two stale pods, then re-run the handshake. Do not patch the gateway for a generic 502.",
+        "suggested": "Drain the two stale pods, then re-run the handshake. Do not patch the gateway for a generic 502.",
+        "fix": "Drain the two stale pods, then re-run the handshake. Do not patch the gateway for a generic 502.",
+        "evidence": ["id=MER-1042 severity=Business Critical region=eu-west", "component=edge-gw leaf serial", "similar=MER-981, MER-996"]
+      },
+      {
+        "id": "INGEST-LAG",
+        "severity": "HIGH",
+        "component": "ticket-ingest",
+        "title": "Ticket ingest is not running",
+        "observation": "1 of 5 Meridian demo services is not ready: ticket-ingest (6 restarts).",
+        "symptom": "1 of 5 Meridian demo services is not ready: ticket-ingest (6 restarts).",
+        "cause": "Ticketing signals are not landing, so similar-case evidence goes stale (see MER-1071).",
+        "likely_cause": "Ticketing signals are not landing, so similar-case evidence goes stale (see MER-1071).",
+        "recommendation": "Restore ticket-ingest before trusting empty case paths. Empty evidence is not a missing KB article.",
+        "suggested": "Restore ticket-ingest before trusting empty case paths. Empty evidence is not a missing KB article.",
+        "fix": "Restore ticket-ingest before trusting empty case paths. Empty evidence is not a missing KB article.",
+        "evidence": ["ticket-ingest status=CrashLoopBackOff restarts=6 last_reason=Error"]
+      },
+      {
+        "id": "SKILL-GAP-EDGE",
+        "severity": "HIGH",
+        "component": "skill-map",
+        "title": "No one on this shift has recent cert troubleshooting",
+        "observation": "TLS & certificates demand=High coverage=0 recency_days=210.",
+        "symptom": "TLS & certificates demand=High coverage=0 recency_days=210.",
+        "cause": "MER-1042 needs a leftover-leaf serial check. Nobody on this platform-support shift has closed a cert case in 210 days.",
+        "likely_cause": "MER-1042 needs a leftover-leaf serial check. Nobody on this platform-support shift has closed a cert case in 210 days.",
+        "recommendation": "Pair MER-1042 with someone who has closed a cert case, or treat this as a training gap. Do not auto-assign from a model.",
+        "suggested": "Pair MER-1042 with someone who has closed a cert case, or treat this as a training gap. Do not auto-assign from a model.",
+        "fix": "Pair MER-1042 with someone who has closed a cert case, or treat this as a training gap. Do not auto-assign from a model.",
+        "evidence": ["MER-1042 needs a leftover-leaf serial check. Nobody on this platform-support shift has closed a cert case in 210 days."]
+      },
+      {
+        "id": "PATH-MEM",
+        "severity": "HIGH",
+        "component": "rec-path",
+        "title": "Working set near the memory limit",
+        "observation": "`rec-path` memory 972/1024 MiB (94.9% of its limit), restarts=1, last_reason=WorkingSetHigh.",
+        "symptom": "`rec-path` memory 972/1024 MiB (94.9% of its limit), restarts=1, last_reason=WorkingSetHigh.",
+        "cause": "Path engine is holding a large evidence working set. This is memory pressure, not CPU saturation and not the crash-looping ingest.",
+        "likely_cause": "Path engine is holding a large evidence working set. This is memory pressure, not CPU saturation and not the crash-looping ingest.",
+        "recommendation": "Raise the rec-path memory limit or shrink the evidence pack before expecting fast RCA. Do not scale CPU for a memory finding.",
+        "suggested": "Raise the rec-path memory limit or shrink the evidence pack before expecting fast RCA. Do not scale CPU for a memory finding.",
+        "fix": "Raise the rec-path memory limit or shrink the evidence pack before expecting fast RCA. Do not scale CPU for a memory finding.",
+        "evidence": ["rec-path mem=972/1024 MiB (94.9%) cpu=44% restarts=1"]
+      }
+    ],
+    "skipped": [
+      {
+        "id": "APP-CODE-502",
+        "why": "Checked — not the cause. The 502 is the leftover leaf serial on MER-1042, not a defect in the gateway code."
+      },
+      {
+        "id": "CPU-HOT",
+        "why": "Checked — not the cause. No sampled Meridian service is at ≥80% of its CPU limit. rec-path is memory-bound (PATH-MEM), not CPU-bound."
+      },
+      {
+        "id": "INSIGHT-DOWN",
+        "why": "Checked — not the cause. Ranked insights API is Running. Stale case paths come from ingest, not insights being down."
+      }
+    ]
+  },
+  "security_report": {
+    "principle": "Mocked fixture — not a live scan. No exploits. Secrets already redacted.",
+    "skipped_heading": "Checked — not the cause",
+    "counts": { "fired": 2, "skipped": 2 },
+    "fired": [
+      {
+        "id": "PATH-AUTH-OPEN",
+        "severity": "HIGH",
+        "component": "path-api",
+        "title": "Execution path API is reachable without signing in",
+        "observation": "Mocked path-api GraphQL answered without a session cookie.",
+        "symptom": "Mocked path-api GraphQL answered without a session cookie.",
+        "cause": "Auth is not required on this demo endpoint. Anyone who can reach it can read case paths. This is a fixture finding, not a live exploit.",
+        "likely_cause": "Auth is not required on this demo endpoint. Anyone who can reach it can read case paths. This is a fixture finding, not a live exploit.",
+        "recommendation": "Require a session on path-api before serving execution paths. A 200 from /health is not proof that auth is on.",
+        "suggested": "Require a session on path-api before serving execution paths. A 200 from /health is not proof that auth is on.",
+        "fix": "Require a session on path-api before serving execution paths. A 200 from /health is not proof that auth is on.",
+        "evidence": ["url=https://path-api.helios-desk-lab.example/v1/graphql", "anonymous_graphql=true"]
+      },
+      {
+        "id": "PATH-SECRET-LOG",
+        "severity": "MEDIUM",
+        "component": "rec-path",
+        "title": "Token-like value in a service log (redacted)",
+        "observation": "A token-like value appeared in rec-path logs. Shown redacted: Authorization: Bearer mer_lab_****redacted****.",
+        "symptom": "A token-like value appeared in rec-path logs. Shown redacted: Authorization: Bearer mer_lab_****redacted****.",
+        "cause": "The path engine echoed an Authorization header. The raw value is never shown in this lab.",
+        "likely_cause": "The path engine echoed an Authorization header. The raw value is never shown in this lab.",
+        "recommendation": "Stop logging Authorization headers. Rotate the lab token.",
+        "suggested": "Stop logging Authorization headers. Rotate the lab token.",
+        "fix": "Stop logging Authorization headers. Rotate the lab token.",
+        "evidence": ["Authorization: Bearer mer_lab_****redacted****"]
+      }
+    ],
+    "skipped": [
+      {
+        "id": "TLS-MISSING",
+        "why": "Checked — not the cause. path-api already has TLS. Open GraphQL is an auth gap, not a missing certificate on Meridian itself."
+      },
+      {
+        "id": "LIVE-SCAN",
+        "why": "Checked — not the cause. This lab never scans the internet. Findings come only from the security fixture."
+      }
+    ]
+  },
+  "caveat": "In-browser demo is a vanilla JS keyword/rule router. Fictional Meridian desk (similar to GaussIQ). Dummy Helios tenant. Not affiliated with GaussIQ. Not their product. The Next.js desk is unpublished — this page is not a hosted app URL."
+}
