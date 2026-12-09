@@ -20,7 +20,8 @@ def collect(args: list[str], cwd: Path) -> int:
         text=True,
         check=False,
     )
-    if proc.returncode not in {0, 1}:
+    # 0/1 = collected; 5 = pytest 9 "no tests collected" (treat as zero).
+    if proc.returncode not in {0, 1, 5}:
         sys.stderr.write(proc.stdout + proc.stderr)
         raise SystemExit(proc.returncode)
     return sum(1 for line in proc.stdout.splitlines() if "::" in line and not line.startswith("E "))
